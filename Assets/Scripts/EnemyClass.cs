@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public enum EnemyClass
 {
@@ -18,10 +18,11 @@ public readonly struct EnemyClassStats
     public readonly float SpreadDegrees;  // cone half-angle for inaccuracy
     public readonly float Cooldown;       // seconds between shots
     public readonly float AimTime;        // delay after spotting the player before the first shot
+    public readonly float AimLag;         // seconds the aim trails a moving player (strafing dodges shots)
     public readonly Color Color;
 
     public EnemyClassStats(float range, float damage, int pellets, float spread,
-                           float cooldown, float aimTime, Color color)
+                           float cooldown, float aimTime, float aimLag, Color color)
     {
         Range = range;
         Damage = damage;
@@ -29,20 +30,21 @@ public readonly struct EnemyClassStats
         SpreadDegrees = spread;
         Cooldown = cooldown;
         AimTime = aimTime;
+        AimLag = aimLag;
         Color = color;
     }
 
-    // Sniper: long range, slow, hard-hitting and accurate. Blue.
+    // Sniper: long range, slow, hard-hitting; tight spread but slow to track. Blue.
     public static readonly EnemyClassStats Sniper =
-        new EnemyClassStats(35f, 35f, 1, 0.5f, 2.5f, 1.0f, new Color(0.15f, 0.4f, 1f));
+        new EnemyClassStats(45f, 25f, 1, 2f, 3f, 1.0f, 0.45f, new Color(0.15f, 0.4f, 1f));
 
     // Rifleman: medium range, steady fire, moderate spread. Green.
     public static readonly EnemyClassStats Rifleman =
-        new EnemyClassStats(18f, 7f, 1, 2.5f, 0.35f, 0.5f, new Color(0.2f, 0.8f, 0.25f));
+        new EnemyClassStats(22f, 5f, 1, 4f, 0.4f, 0.6f, 0.25f, new Color(0.2f, 0.8f, 0.25f));
 
     // Shotgunner: short range, a burst of pellets with a wide cone. Orange.
     public static readonly EnemyClassStats Shotgunner =
-        new EnemyClassStats(8f, 5f, 8, 7f, 1.2f, 0.3f, new Color(1f, 0.5f, 0.1f));
+        new EnemyClassStats(12f, 5f, 8, 8f, 1.3f, 0.4f, 0.15f, new Color(1f, 0.5f, 0.1f));
 
     public static EnemyClassStats For(EnemyClass enemyClass) => enemyClass switch
     {
