@@ -1815,11 +1815,11 @@ Transform:
   m_GameObject: {fileID: 148241826}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 677102613}
+  m_Father: {fileID: 1254582501}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!81 &148241828
 AudioListener:
@@ -5525,8 +5525,8 @@ GameObject:
   - component: {fileID: 677102612}
   - component: {fileID: 677102610}
   - component: {fileID: 677102616}
-  - component: {fileID: 677102615}
   - component: {fileID: 677102614}
+  - component: {fileID: 677102617}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5604,7 +5604,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 148241827}
+  - {fileID: 1254582501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &677102614
@@ -5632,27 +5632,6 @@ MonoBehaviour:
   tracerWidth: 0.02
   tracerColor: {r: 1, g: 0.85, b: 0.3, a: 1}
   muzzleOffset: {x: 0.25, y: -0.2, z: 0.5}
---- !u!114 &677102615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 677102609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d504469542d53ac40a032972002d2be8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  cameraPivot: {fileID: 148241827}
-  walkSpeed: 5
-  sprintSpeed: 8
-  jumpHeight: 1.2
-  gravity: -20
-  mouseSensitivity: 0.1
-  gamepadSensitivity: 150
-  maxPitch: 85
 --- !u!143 &677102616
 CharacterController:
   m_ObjectHideFlags: 0
@@ -5673,11 +5652,69 @@ CharacterController:
   serializedVersion: 3
   m_Height: 2
   m_Radius: 0.5
-  m_SlopeLimit: 45
+  m_SlopeLimit: 50
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
+  m_MinMoveDistance: 0
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &677102617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677102609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d095870182d6b3d4b81b25e94e739a9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  cameraHolder: {fileID: 1254582501}
+  playerCamera: {fileID: 148241829}
+  mouseSensitivity: 0.1
+  gamepadSensitivity: 150
+  maxPitch: 89
+  maxGroundSpeed: 7.5
+  groundAcceleration: 12
+  friction: 6
+  stopSpeed: 2
+  groundStickForce: 2
+  airAcceleration: 40
+  airWishSpeedCap: 0.8
+  maxSpeed: 30
+  gravity: 20
+  jumpHeight: 1.1
+  autoBunnyHop: 1
+  jumpBufferTime: 0.12
+  coyoteTime: 0.1
+  wallRunMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  wallCheckDistance: 0.4
+  wallRunMinHeight: 1
+  wallRunMinSpeed: 4
+  wallRunSpeed: 10
+  wallRunAcceleration: 8
+  wallRunGravity: 3
+  wallRunMaxDuration: 1.75
+  wallJumpOutForce: 7
+  wallJumpUpScale: 1
+  wallRunCooldown: 0.3
+  baseFov: 75
+  speedFovBoost: 15
+  fullSpeedFov: 20
+  wallRunFovBoost: 5
+  fovSmoothing: 6
+  strafeTilt: 2.5
+  wallRunTilt: 15
+  tiltSmoothing: 8
+  bobFrequency: 9
+  bobAmplitude: 0.05
+  landingDipScale: 0.02
+  maxLandingDip: 0.3
+  landingRecovery: 8
+  showSpeedometer: 1
 --- !u!1 &699308513
 GameObject:
   m_ObjectHideFlags: 0
@@ -8911,6 +8948,38 @@ Transform:
   - {fileID: 1983312975}
   - {fileID: 2132260269}
   m_Father: {fileID: 2022933017}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1254582500
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1254582501}
+  m_Layer: 0
+  m_Name: CameraHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1254582501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1254582500}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 148241827}
+  m_Father: {fileID: 677102613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1256960063
 GameObject:
